@@ -12,7 +12,9 @@
     **가장 가까운 `[data-group-id]` 조상**으로 판단한다.
 - 메시지 컨테이너: `div[role="group"][data-id]` (`data-user-id` = 발신자 id,
   `data-message-multiplat-item-id`, `data-is-initial-message-of-thread`, `data-one-on-one-dm`).
-- 발신자 헤딩: 컨테이너 안 `span[role="heading"][data-message-id][data-name][data-member-id]`.
+- 발신자 이름 요소: 컨테이너 안 `span[data-message-id][data-name][data-member-id]`. 2026-10-23 에는 이 요소가
+  `role="heading"` 이었고, 2026-12-28 에는 `role="presentation"` 으로 바뀌어 `span[role="heading"]` 안에 들어 있다
+  (`dm-messages-nested-heading.html`).
   모든 메시지에 헤딩이 있었다(76/76). **내 메시지 판별: 헤딩의 표시 텍스트가 `data-name` 과 다르면
   (표시 텍스트가 "나"/"You") 내 메시지** — 로케일에 의존하지 않는 규칙. 보조로 그 컨테이너의
   `data-user-id` 를 "내 id" 로 기억해 비교한다.

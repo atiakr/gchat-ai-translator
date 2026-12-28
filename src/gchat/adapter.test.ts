@@ -148,6 +148,12 @@ describe('messages', () => {
     expect(readMessage(container('7SgFAKE0201'))?.isOwn).toBe(false);
   });
 
+  it('이름 요소가 role=heading 바깥 요소 안에 role=presentation 으로 있어도 내 메시지를 구분한다', () => {
+    loadFixture('dm-messages-nested-heading.html');
+    expect(readMessage(container('6SgFAKE0301'))?.isOwn).toBe(false);
+    expect(readMessage(container('6SgFAKE0302'))?.isOwn).toBe(true);
+  });
+
   it('기억한 user id 와 같은 컨테이너는 헤딩 표시가 실명이어도 내 메시지다', () => {
     loadFixture('dm-messages.html');
     const c = container('6SgFAKE0101');

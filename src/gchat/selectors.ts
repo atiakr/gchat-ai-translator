@@ -40,8 +40,11 @@ export const SELECTORS = {
   softView: '[data-soft-view-id]',
   /** 메시지 1건 컨테이너(메인·스레드 패널 공통). 확인 2026-10-23, 실제 화면(76/76). */
   messageContainer: 'div[role="group"][data-id]',
-  /** 컨테이너 안 발신자 헤딩. 표시 텍스트 ≠ data-name 이면 내 메시지. 확인 2026-10-23, 실제 화면(76/76). */
-  senderHeading: 'span[role="heading"][data-message-id][data-name][data-member-id]',
+  /**
+   * 컨테이너 안 발신자 이름 요소. 표시 텍스트 ≠ data-name 이면 내 메시지. `role` 은 조건에 넣지 않는다: 2026-10-23 에는
+   * 이 요소가 `heading` 이었지만 지금은 `presentation` 이고 `heading` 은 바깥 span 에 있다. 확인 2026-12-28, 실제 화면.
+   */
+  senderHeading: 'span[data-message-id][data-name][data-member-id]',
   /** 컨테이너 안 본문(클래스 `Zc1Emd` 와 같은 요소). 이미지·파일 전용 메시지엔 없다. 번역 UI 는 이 요소 안, 메시지 자체의 글 뒤에 넣는다. 확인 2026-10-23, 실제 화면(75/76). */
   messageBody: 'div[jsname="bgckF"]',
   /**
